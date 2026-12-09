@@ -36,7 +36,6 @@ University Email
 Password
 Major
 Include the following requirements in the specification:
-
 Components: Identify all UI components, including input fields, labels, buttons, and navigation elements.
 Field Validations: Define validation rules for each input field.
 Error Messages: Provide clear and helpful error messages in Arabic for invalid or missing inputs.
