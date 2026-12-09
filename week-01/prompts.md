@@ -59,6 +59,12 @@ I — Iterate
 Revise and improve the specification to address any missing or incomplete requirements.
 Ensure that the final result is complete, consistent, practical, and ready for implementation by a development team.
 
+Output Format
+Present the final UI specification as a well-organized Markdown table.
+Use the following columns:
+| Category | Component / Element | Specification | Validation / Behavior | Arabic Error Message |
+Write user-facing labels and error messages in Arabic, while keeping technical terms in English.
+
 ### 4. Improved Response
 (To be added)
 
