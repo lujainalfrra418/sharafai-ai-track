@@ -17,7 +17,7 @@ Design a sign-up screen.
 ### 2. Weak Response
 It's a 390×844 phone screen with a warm off-white background and a deep green accent. It has a “Create your account” headline, name, email and password fields with a hint, a primary “Create account” button, Google and Apple options, and a log-in link with terms at the bottom. I assumed a generic app with no brand, so the colors and copy are placeholders. I also tightened the spacing after my layout check showed the first version would run past the bottom edge.
 ### Screenshot
-![Weak Prompt Result](weak-prompt-ui.png)
+<img src="weak-prompt-ui.png" alt="Weak Prompt Result" width="500">
 
 ### 3. Improved Prompt (T-C-R-E-I)
 (To be added)
