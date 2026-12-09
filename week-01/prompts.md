@@ -20,7 +20,45 @@ It's a 390×844 phone screen with a warm off-white background and a deep green a
 <img src="weak-prompt-ui.png" alt="Weak Prompt Result" width="200">
 
 ### 3. Improved Prompt (T-C-R-E-I)
-(To be added)
+T — Task
+Act as a professional UI/UX designer and product specification writer.
+Create a detailed and structured UI specification for a mobile sign-up screen.
+
+C — Context
+The screen belongs to a mobile learning application designed for university students.
+The application uses Arabic as its primary language, follows a Right-to-Left (RTL) layout, and includes English technical terms where appropriate.
+The target users are university students who need a simple, clear, and accessible registration experience.
+
+R — References and Requirements
+The sign-up screen must include the following four input fields:
+Full Name
+University Email
+Password
+Major
+Include the following requirements in the specification:
+
+Components: Identify all UI components, including input fields, labels, buttons, and navigation elements.
+Field Validations: Define validation rules for each input field.
+Error Messages: Provide clear and helpful error messages in Arabic for invalid or missing inputs.
+Screen States: Describe Empty, Loading, and Error states, including how the interface behaves in each state.
+Accessibility Notes: Include accessibility recommendations such as readable text, sufficient contrast, clear labels, and screen reader support.
+RTL Layout Rules: Explain how the interface should be arranged for Arabic users, including text alignment, input direction, icons, and button placement.
+Do not omit any of the four required input fields. If a validation rule or university-specific detail is not provided, clearly identify it as a recommendation or configurable assumption rather than inventing a fixed requirement.
+
+E — Evaluate
+Before presenting the final result, evaluate the specification against all the requirements above.
+Check that:
+All four input fields are included.
+Each field has appropriate validation rules.
+Arabic error messages are provided.
+Empty, Loading, and Error states are covered.
+Accessibility requirements are addressed.
+RTL layout rules are clearly explained.
+Identify any missing or incomplete requirements.
+
+I — Iterate
+Revise and improve the specification to address any missing or incomplete requirements.
+Ensure that the final result is complete, consistent, practical, and ready for implementation by a development team.
 
 ### 4. Improved Response
 (To be added)
