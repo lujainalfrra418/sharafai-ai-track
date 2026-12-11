@@ -66,20 +66,132 @@ Use the following columns:
 Write user-facing labels and error messages in Arabic, while keeping technical terms in English.
 
 ### 4. Improved Response
-(To be added)
+
+# Mobile Sign-Up Screen – UI/UX Specification
+
+**Application Type:** Mobile Learning Application  
+**Target Users:** University Students  
+**Primary Language:** Arabic  
+**Layout Direction:** Right-to-Left (RTL)  
+**Platform:** Mobile (iOS and Android)
+
+## 1. UI Components and Functional Specifications
+
+| Category | Component / Element | Specification | Validation / Behavior | Arabic Error Message |
+|---|---|---|---|---|
+| Header | Page Title | Display the title "إنشاء حساب جديد" at the top of the screen, using a clear and readable font. | Must be visible when the screen loads. | — |
+| Header | Subtitle | Display a short description: "أنشئ حسابك وابدأ رحلتك التعليمية معنا." | Provides context and encourages users to register. | — |
+| Navigation | Back Button | Display a back arrow in the top-right corner, following the RTL layout. | Navigates to the previous screen when pressed. | — |
+| Input Field | Full Name Label | Display the label "الاسم الكامل" above the input field. | Must be clearly associated with the input field. | — |
+| Input Field | Full Name Input | Provide a text input field with the placeholder "أدخل اسمك الكامل". | Required field. Accept Arabic and English letters and spaces. Reject numbers and unsupported special characters. Minimum and maximum length should be configurable; recommended minimum is 3 characters. | "يرجى إدخال الاسم الكامل." / "يرجى إدخال اسم صحيح." |
+| Input Field | University Email Label | Display the label "البريد الإلكتروني الجامعي" above the input field. | Must clearly identify the required university email. | — |
+| Input Field | University Email Input | Provide an email input field with the placeholder "أدخل بريدك الإلكتروني الجامعي". | Required field. Validate email format using standard email validation. University email domain must be configurable according to the institution's policy. | "يرجى إدخال البريد الإلكتروني الجامعي." / "يرجى إدخال بريد إلكتروني صحيح." / "يرجى استخدام البريد الإلكتروني الجامعي المعتمد." |
+| Input Field | Password Label | Display the label "كلمة المرور" above the input field. | Must be clearly associated with the password input. | — |
+| Input Field | Password Input | Provide a secure password field with the placeholder "أدخل كلمة المرور". Include a Show/Hide Password icon. | Required field. Recommended minimum length is 8 characters. Additional complexity rules, if required, should be configurable according to the application's security policy. | "يرجى إدخال كلمة المرور." / "يجب ألا تقل كلمة المرور عن 8 أحرف." |
+| Input Field | Major Label | Display the label "التخصص الجامعي" above the input field. | Must clearly identify the student's academic major. | — |
+| Input Field | Major Selection | Provide a searchable dropdown with the placeholder "اختر تخصصك الجامعي". Display available majors in Arabic where possible. | Required field. The student must select a valid major from the available list. The list should be configurable by the university. | "يرجى اختيار التخصص الجامعي." / "التخصص المحدد غير متاح." |
+| Input Interaction | Input Focus | Highlight the currently selected input field with a visible border or focus indicator. | Only one field should appear focused at a time. | — |
+| Input Interaction | Input Icons | Use appropriate icons where helpful, such as an email icon, password visibility icon, and dropdown arrow. | Icons must not replace text labels. Their direction and placement must respect RTL rules. | — |
+| Validation | Required Fields | All four fields must be completed before successful registration. | Validate missing fields when the user submits the form. Display errors next to the relevant fields. | "يرجى تعبئة جميع الحقول المطلوبة." |
+| Validation | Real-Time Validation | Validate input while typing or when the user leaves a field (onBlur). | Avoid displaying errors before the user has interacted with a field. | Display the corresponding field-specific error message. |
+| Primary Action | Sign-Up Button | Display a prominent button labeled "إنشاء حساب" at the bottom of the form. | When pressed, validate all fields and submit valid information to the registration service. | "يرجى تصحيح الأخطاء قبل المتابعة." |
+| Secondary Action | Login Link | Display the text "لديك حساب بالفعل؟ تسجيل الدخول" below the primary button. | Navigate to the Login screen when pressed. | — |
+| Feedback | Success Message | Display a success message after successful account creation. | Navigate to the next appropriate screen, such as email verification, if required by the application's authentication flow. | — |
+
+## 2. Screen States
+
+| Category | Component / Element | Specification | Validation / Behavior | Arabic Error Message |
+|---|---|---|---|---|
+| Empty State | Initial Screen | Display all four empty input fields with their labels and placeholders. The Sign-Up button should be visible. | No errors should appear when the screen first opens. Submitting an empty form should trigger validation. | "يرجى تعبئة جميع الحقول المطلوبة." |
+| Loading State | Loading Indicator | Display a loading spinner inside the Sign-Up button or next to it. | Appears when registration data is being submitted. Prevent repeated submissions and temporarily disable the button. | — |
+| Loading State | Input Fields | Keep the entered information visible while the request is processing. | Prevent unintended changes during submission, where appropriate. | — |
+| Error State | Field Validation Error | Highlight invalid fields using an error border and display the relevant message below each field. | The user can correct the input and resubmit the form. | Display the corresponding Arabic validation message. |
+| Error State | Network Error | Display a clear message if the registration request fails because of a network connection problem. | Preserve all entered information and allow the user to retry. | "تعذر الاتصال بالإنترنت. يرجى التحقق من الاتصال والمحاولة مرة أخرى." |
+| Error State | Server Error | Display a general error message if the server cannot process the registration request. | Keep the user's entered information and provide a retry option. | "حدث خطأ أثناء إنشاء الحساب. يرجى المحاولة مرة أخرى لاحقاً." |
+| Error State | Email Already Registered | Inform the user if the email address is already associated with an existing account. | Allow the user to return to the email field or navigate to Login. | "هذا البريد الإلكتروني مسجل مسبقاً. يمكنك تسجيل الدخول بدلاً من ذلك." |
+
+## 3. Accessibility Requirements
+
+| Category | Component / Element | Specification | Validation / Behavior | Arabic Error Message |
+|---|---|---|---|---|
+| Accessibility | Typography | Use readable Arabic fonts and appropriate font sizes. Recommended minimum body text size is 16sp. | Ensure text remains readable on different screen sizes. | — |
+| Accessibility | Color Contrast | Maintain sufficient contrast between text, backgrounds, input borders, and buttons. Follow WCAG 2.2 AA contrast recommendations. | Normal text should have a contrast ratio of at least 4.5:1. | — |
+| Accessibility | Input Labels | Provide a persistent visible label for every input field. Do not rely only on placeholders. | Screen readers should identify each field using its accessible label. | — |
+| Accessibility | Screen Reader Support | Provide meaningful accessibility labels and descriptions for buttons, input fields, and interactive icons. | Support VoiceOver on iOS and TalkBack on Android. | — |
+| Accessibility | Error Identification | Display validation errors using both text and visual indicators, not color alone. | Associate each error message with its corresponding input field using accessible descriptions. | Use clear Arabic error messages. |
+| Accessibility | Touch Targets | Ensure buttons, icons, and interactive elements have sufficiently large touch areas. | Recommended minimum touch target is 44 × 44 pt on iOS and 48 × 48 dp on Android. | — |
+| Accessibility | Keyboard Navigation | Support logical navigation between fields and interactive elements. | The keyboard's Next action should move to the next field, and Done should dismiss the keyboard or submit where appropriate. | — |
+| Accessibility | Password Visibility | Provide an accessible Show/Hide Password control. | Screen readers should announce the control's current state. | — |
+
+## 4. RTL Layout Rules
+
+| Category | Component / Element | Specification | Validation / Behavior | Arabic Error Message |
+|---|---|---|---|---|
+| RTL Layout | Screen Direction | Use Right-to-Left (RTL) as the default layout direction for the entire screen. | Components should follow Arabic reading and navigation order. | — |
+| RTL Layout | Text Alignment | Align Arabic titles, labels, descriptions, and error messages to the right. | Maintain consistent alignment throughout the screen. | — |
+| RTL Layout | Input Fields | Position labels and input text according to the field's content direction. Arabic text should be RTL, while email addresses and passwords should use LTR input direction. | Prevent incorrect cursor positioning and text rendering. | — |
+| RTL Layout | Navigation Icons | Position the back button in the top-right corner and ensure its arrow points in the appropriate navigation direction. | Use direction-aware icons rather than simply mirroring every icon. | — |
+| RTL Layout | Input Icons | Place decorative or leading icons consistently according to RTL conventions. Keep password visibility and dropdown controls easy to locate. | Icons must not overlap input text or interfere with text entry. | — |
+| RTL Layout | Buttons | Make the primary Sign-Up button full-width or visually prominent, with its label centered. | Maintain consistent positioning and spacing. | — |
+| RTL Layout | Form Order | Arrange fields vertically in this order: Full Name, University Email, Password, Major. | Preserve a logical top-to-bottom registration flow. | — |
+| RTL Layout | Mixed-Language Content | Ensure English technical content, email addresses, and passwords are displayed correctly inside the Arabic interface. | Use appropriate text direction for mixed Arabic and English content to avoid visual ordering issues. | — |
+| RTL Layout | Spacing and Margins | Maintain consistent padding and spacing between fields, labels, and buttons. | Recommended horizontal screen padding is 16–24 dp. | — |
+
+## 5. Final Evaluation Checklist
+
+The specification was reviewed against all the requested requirements and improved to ensure implementation completeness.
+
+| Evaluation Requirement | Expected Result | Final Status |
+|---|---|---|
+| Full Name field | Included with validation rules and Arabic error messages. | Complete |
+| University Email field | Included with email format validation and configurable university domain. | Complete |
+| Password field | Included with minimum length recommendation and visibility control. | Complete |
+| Major field | Included with searchable dropdown and configurable university majors. | Complete |
+| UI Components | Labels, inputs, buttons, icons, and navigation elements are specified. | Complete |
+| Field Validations | Each required field has appropriate validation rules. | Complete |
+| Arabic Error Messages | Clear Arabic messages are provided for missing and invalid inputs. | Complete |
+| Empty State | Initial screen behavior and empty form validation are described. | Complete |
+| Loading State | Loading indicator, disabled submission, and input behavior are specified. | Complete |
+| Error State | Field, network, server, and duplicate email errors are covered. | Complete |
+| Accessibility | Typography, contrast, screen readers, touch targets, and keyboard navigation are addressed. | Complete |
+| RTL Layout | Text alignment, input direction, icons, buttons, and form order are explained. | Complete |
+| Configurable Assumptions | University email domains, available majors, and password complexity policies are identified as configurable. | Complete |
+
+**Final Assessment:** The specification covers all requested requirements and is ready to serve as an implementation reference for the UI/UX design and mobile development teams.
+
+**Implementation Note:** The university's approved email domains, available academic majors, and final password security policy must be confirmed before development. The recommended values in this document should not be treated as fixed university requirements.
+
+### Screenshot 
+<img src="improved-prompt-ui.png" alt="Improved Prompt Result" width="200">
 
 ### 5. Evaluation and Iteration
-(To be added)
+بعد الحصول على نتيجة البرومبت المحسّن، قمت بمراجعة المخرجات والتأكد من أنها تغطي المتطلبات التي حددتها في البرومبت.
+
+لاحظت أن النتيجة كانت أكثر تفصيلاً وتنظيماً من النتيجة السابقة، حيث تم تقسيم مواصفات واجهة التسجيل إلى عدة جداول تشمل عناصر الواجهة، وقواعد التحقق من الحقول، ورسائل الخطأ، وحالات الشاشة، ومتطلبات إمكانية الوصول، وقواعد تصميم RTL.
+
+كما تمت مراجعة قائمة التقييم النهائية (Final Evaluation Checklist)، والتي ساعدت على التأكد من وجود جميع العناصر المطلوبة وعدم إغفال أي منها.
+
+خلال العمل واجهت مشكلة في تنسيق الجداول عند نسخها إلى GitHub، حيث ظهرت بعض المعلومات كنص متواصل بدلاً من جداول منظمة. لذلك طلبت من الذكاء الاصطناعي إعادة تنسيق الإجابة باستخدام صيغة Markdown الصحيحة، وبعد ذلك أصبحت الجداول تظهر بشكل صحيح.
+
+وفي النهاية، احتفظت أيضاً بصورة التصميم المرئي الناتج عن البرومبت المحسّن لإظهار شكل واجهة التسجيل المقترحة.
 
 ### 6. Comparison and Analysis
-(To be added)
+من خلال التجربتين، لاحظت وجود فرق واضح بين النتيجة التي حصلت عليها باستخدام البرومبت الضعيف والنتيجة التي حصلت عليها باستخدام البرومبت المحسّن.
+
+في التجربة الأولى، استخدمت أمراً بسيطاً جداً وهو "Design a sign-up screen"، وكانت النتيجة عبارة عن تصميم مرئي لواجهة تسجيل حساب مع وصف مختصر لبعض عناصرها. لكن النتيجة لم تتضمن جميع التفاصيل المطلوبة، مثل قواعد التحقق من الحقول، ورسائل الخطأ، وحالات الشاشة، ومتطلبات إمكانية الوصول، وقواعد تصميم RTL.
+
+أما في التجربة الثانية، فقد استخدمت إطار T-C-R-E-I لكتابة برومبت أكثر وضوحاً وتفصيلاً، حيث حددت دور الذكاء الاصطناعي، وسياق التطبيق، والمتطلبات المطلوبة، بالإضافة إلى طلب مراجعة النتيجة وتحسينها.
+
+نتيجة لذلك، حصلت على مواصفات أكثر شمولاً وتنظيماً، وتم عرض المعلومات ضمن جداول Markdown، مع تغطية العناصر المطلوبة وإضافة قائمة تقييم نهائية للتأكد من اكتمال المواصفات.
+
+من خلال هذه المقارنة، استنتجت أن جودة إجابة الذكاء الاصطناعي تعتمد بشكل كبير على طريقة صياغة البرومبت ووضوح التعليمات المقدمة له. فكلما كانت المهمة والمتطلبات أكثر تحديداً، كانت النتيجة أقرب إلى الهدف المطلوب وأكثر فائدة في العمل.
 
 ------
 
 ## Exercise 4: Algorithm Efficiency - Two Sum
 
 ### 1. Weak Prompt
-(To be added)
+سرع هالكود
 
 ### 2. Weak Response
 (To be added)
