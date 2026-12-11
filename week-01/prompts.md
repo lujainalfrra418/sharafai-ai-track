@@ -194,14 +194,119 @@ The specification was reviewed against all the requested requirements and improv
 سرع هالكود
 
 ### 2. Weak Response
-(To be added)
+  ```python
+def two_sum(nums: list[int], target: int) -> list[int] | None:
+    seen: dict[int, int] = {}
+
+    for idx, num in enumerate(nums):
+        complement = target - num
+        if complement in seen:
+            return [seen[complement], idx]
+        seen[num] = idx
+
+    return None
+
+
+print(two_sum([2, 7, 11, 15], 9))  # [0, 1]
+```
 
 ### 3. Improved Prompt (T-C-R-E-I)
-(To be added)
+T — Task
+Act as a professional Python developer and algorithm optimization expert.
+Improve the given Two Sum Python code by optimizing its time complexity from O(N²) to O(N).
+
+C — Context
+The code solves the Two Sum problem, where the goal is to find two different indices in a list of integers such that the values at those indices add up to a given target.
+The solution should be efficient, easy to understand, and compatible with Python.
+
+R — References and Requirements
+Use a Python dictionary (dict) as a Hash Map to store previously visited numbers and their indices.
+Solve the problem using a single pass through the list.
+Do not use nested loops.
+Handle the following edge cases:
+Empty input list.
+No valid solution.
+Negative numbers.
+Duplicate numbers.
+Using the same number twice is allowed only if it appears at two different indices.
+Do not use external libraries.
+
+E — Evaluate
+Make sure that:
+The time complexity is O(N).
+The space complexity is O(N).
+The solution correctly handles all the edge cases.
+The code is readable and easy to understand.
+
+I — Iterate
+If the solution does not meet all the requirements, review it and improve it until it satisfies them.
+Expected Output:
+The complete optimized Python code.
+A table comparing the time and space complexity before and after optimization.
+At least five test cases using assert statements to verify the solution, including the edge cases.
+Here is the original code:
+ ```python
+def two_sum(nums, target):
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            if nums[i] + nums[j] == target:
+                return [i, j]
+    return None
+
+print(two_sum([2, 7, 11, 15], 9))  # [0, 1]
+```
 
 ### 4. Improved Response
-(To be added)
+```python
+from typing import List, Optional
 
+def two_sum(nums: List[int], target: int) -> Optional[List[int]]:
+    """Return two distinct indices whose values sum to target in O(N) time."""
+    seen: dict[int, int] = {}
+
+    for i, num in enumerate(nums):
+        complement = target - num
+        if complement in seen:
+            return [seen[complement], i]
+        seen[num] = i
+
+    return None
+
+if __name__ == "__main__":
+    # Standard case
+    assert two_sum([2, 7, 11, 15], 9) == [0, 1]
+
+    # Empty input list
+    assert two_sum([], 9) is None
+
+    # No valid solution
+    assert two_sum([1, 2, 3], 10) is None
+
+    # Negative numbers
+    assert two_sum([-3, 4, 3, 90], 0) == [0, 2]
+    assert two_sum([-10, -2, -5, 1], -7) == [1, 2]
+
+    # Duplicate numbers (valid pair at two distinct indices)
+    assert two_sum([3, 3], 6) == [0, 1]
+    assert two_sum([4, 2, 4, 7], 8) == [0, 2]
+
+    # Same value appears once (cannot use the same index twice)
+    assert two_sum([3, 2, 4], 6) == [1, 2]
+
+    print("All assertions passed.")
+```
+
+Metric | Before Optimization (Nested Loops) | After Optimization (Single-Pass Hash Map) | Notes |
+---|---|---|---|
+Time Complexity | O(N²) | O(N) | Each element is visited once; average dictionary lookup and insert are O(1). |
+Space Complexity | O(1) | O(N) | Up to N elements may be stored in `seen` before finding a match or exhausting the list. |
+
+### Edge Cases Covered
+* **Empty list (`[]`):** `enumerate([])` runs zero iterations and returns `None` safely.
+* **No valid solution:** Completes the scan without finding `target - num` in `seen` and returns `None`.
+* **Negative numbers:** Subtraction (`target - num`) and dictionary keys work identically with negative integers and zero.
+* **Duplicate numbers:** Checking `complement in seen` before `seen[num] = i` matches an earlier occurrence at a smaller index (`[0, 1]` for `[3, 3]`, target `6`). If `[3, 2, 4]` has target `6`, index `0` (`3`) is stored in `seen`, `6 - 3 = 3` is not matched against itself, and `[1, 2]` is returned.
+  
 ### 5. Evaluation and Iteration
 (To be added)
 
