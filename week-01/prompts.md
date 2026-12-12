@@ -331,8 +331,298 @@ Space Complexity | O(1) | O(N) | Up to N elements may be stored in `seen` before
 ----------------------------------------------------------------------------------------------------
 
 # Part 2: Weekly Assignment
+## 1. شرح المشكلة (Problem Description)
 
-(To be completed)
+لدينا ملف نصي كبير يحتوي على حوالي 1,000,000 رابط URL. تتمثل المهمة في تطوير برنامج باستخدام Python لمعالجة هذه الروابط واستخراج أسماء النطاقات (Domains) الفريدة منها.
 
+يجب على البرنامج حساب عدد مرات ظهور كل نطاق في الملف، ثم عرض النتائج مرتبة ترتيباً تنازلياً، بدءاً من النطاق الأكثر تكراراً وصولاً إلى الأقل تكراراً.
+
+ينبغي أن يكون الحل بأعلى كفاءة ممكنة من حيث الوقت واستهلاك الذاكرة. ونظراً إلى الحجم الكبير للملف، يجب معالجة البيانات سطراً بسطر (Line by Line) بدلاً من تحميل الملف كاملاً إلى الذاكرة.
+
+كما يجب أن يكون البرنامج قادراً على التعامل مع أشكال مختلفة من الروابط، بما في ذلك روابط `http` و`https`، ووجود البادئتين `www.` و`m.`، مع الاحتفاظ بالنطاقات الفرعية الأخرى (Subdomains)، بالإضافة إلى تجاهل الروابط غير الصالحة والأسطر الفارغة.
+
+## 2. البرومبت (Prompt)
+
+أنت مبرمج Python محترف ومتخصص في تحسين أداء الخوارزميات ومعالجة البيانات الكبيرة.
+
+أريد منك كتابة برنامج Python يقوم باستخراج أسماء النطاقات (Domains) من ملف نصي يحتوي على حوالي 1,000,000 رابط URL، ثم حساب عدد مرات ظهور كل نطاق وترتيب النتائج من الأكثر تكراراً إلى الأقل.
+
+### المتطلبات:
+
+1. اقرأ الملف سطراً بسطر (Line by Line)، ولا تحمّل الملف كاملاً إلى الذاكرة.
+2. استخدم مكتبة `urllib.parse` لتحليل الروابط واستخراج أسماء النطاقات.
+3. استخدم `collections.Counter` لحساب تكرار النطاقات.
+4. وحّد أسماء النطاقات بإزالة البادئتين `www.` و`m.` فقط، مع الاحتفاظ بالنطاقات الفرعية الأخرى مثل `docs.python.org`.
+5. تعامل مع اختلاف بروتوكولات الروابط مثل `http` و`https`، وكذلك الروابط التي لا تحتوي على بروتوكول.
+6. تجاهل الأسطر الفارغة والروابط غير الصالحة دون إيقاف البرنامج.
+7. رتّب النتائج تنازلياً حسب عدد مرات التكرار.
+8. اجعل الحل فعالاً من حيث الوقت والذاكرة.
+
+### المطلوب في الإجابة:
+
+- تقديم كود Python كامل وقابل للتنفيذ.
+- شرح مختصر لطريقة عمل الكود.
+- توضيح التعقيد الزمني (Time Complexity) والتعقيد المكاني (Space Complexity).
+- توضيح كيفية تشغيل البرنامج باستخدام اسم ملف الروابط كمدخل.
+- التأكد من أن الكود يتعامل مع الحالات الخاصة المذكورة أعلاه.
+
+## 3. الكود الناتج (Generated Code)
+
+تم توليد الكود التالي باستخدام الذكاء الاصطناعي، ثم مراجعته وتصحيح تنسيقه للتأكد من قابليته للتنفيذ وتوافقه مع متطلبات المهمة.
+
+```python
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from pathlib import Path
+from urllib.parse import urlparse
+
+
+def normalize_domain(raw_url: str) -> str | None:
+    """
+    Extracts and normalizes the domain from a URL.
+    Removes www. and m. prefixes only.
+    Returns None for empty or invalid URLs.
+    """
+
+    url = raw_url.strip()
+
+    if not url:
+        return None
+
+    # Add a default scheme if the URL has no scheme.
+    if url.startswith("//"):
+        url = f"http:{url}"
+    elif "://" not in url:
+        url = f"http://{url}"
+
+    try:
+        parsed = urlparse(url)
+
+        # Accept only HTTP and HTTPS URLs.
+        if parsed.scheme not in {"http", "https"}:
+            return None
+
+        host = parsed.hostname
+
+        if not host:
+            return None
+
+        # Validate the port if one is present.
+        _ = parsed.port
+
+    except ValueError:
+        return None
+
+    domain = host.lower().rstrip(".")
+
+    # Remove www. and m. prefixes while preserving other subdomains.
+    while domain.startswith(("www.", "m.")):
+        domain = domain.split(".", 1)[1]
+
+    # Basic validation of domain labels.
+    labels = domain.split(".")
+
+    if len(labels) < 2:
+        return None
+
+    for label in labels:
+        if (
+            not label
+            or len(label) > 63
+            or label.startswith("-")
+            or label.endswith("-")
+            or not all(char.isalnum() or char == "-" for char in label)
+        ):
+            return None
+
+    return domain
+
+
+def count_domains(file_path: Path) -> Counter[str]:
+    """Read the file line by line and count domain occurrences."""
+
+    counts: Counter[str] = Counter()
+
+    with file_path.open(
+        "r",
+        encoding="utf-8",
+        errors="replace"
+    ) as file:
+
+        for line in file:
+            domain = normalize_domain(line)
+
+            if domain is not None:
+                counts[domain] += 1
+
+    return counts
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Extract domains from a URL file and sort them by frequency."
+    )
+
+    parser.add_argument(
+        "input_file",
+        type=Path,
+        help="Path to the text file containing URLs."
+    )
+
+    parser.add_argument(
+        "-n",
+        "--top",
+        type=int,
+        default=None,
+        help="Number of most frequent domains to display."
+    )
+
+    args = parser.parse_args()
+
+    if not args.input_file.is_file():
+        parser.error(f"File not found: {args.input_file}")
+
+    if args.top is not None and args.top <= 0:
+        parser.error("--top must be a positive number.")
+
+    counts = count_domains(args.input_file)
+
+    # Sort domains by frequency in descending order.
+    ranked = counts.most_common(args.top)
+
+    for domain, frequency in ranked:
+        print(f"{domain}: {frequency}")
+
+
+if __name__ == "__main__":
+    main()
+```
+
+## 4. شرح طريقة عمل الكود (Code Explanation)
+
+يتكون البرنامج من مجموعة من الدوال، ولكل دالة وظيفة محددة:
+
+**1. استيراد المكتبات (Libraries):**
+
+- `argparse`: لاستقبال اسم الملف والخيارات من سطر الأوامر.
+- `Counter`: لحساب عدد مرات تكرار كل نطاق.
+- `Path`: للتعامل مع مسارات الملفات والتحقق من وجودها.
+- `urlparse`: لتحليل روابط URL واستخراج اسم المضيف (Hostname).
+
+**2. دالة normalize_domain():**
+
+تستقبل رابط URL وتقوم بالخطوات التالية:
+
+- إزالة المسافات الزائدة والتحقق من أن السطر غير فارغ.
+- إضافة بروتوكول افتراضي `http://` عند عدم وجود بروتوكول.
+- تحليل الرابط باستخدام `urlparse`.
+- استخراج اسم المضيف باستخدام `parsed.hostname`.
+- تحويل اسم النطاق إلى أحرف صغيرة باستخدام `lower()`.
+- إزالة البادئتين `www.` و`m.` مع الاحتفاظ ببقية النطاقات الفرعية.
+- التحقق بشكل أولي من صحة تنسيق النطاق.
+- إعادة اسم النطاق الصحيح، أو `None` إذا كان الرابط غير صالح.
+
+**3. دالة count_domains():**
+
+تقوم بفتح الملف وقراءته سطراً بسطر باستخدام حلقة `for`، ثم تستدعي دالة `normalize_domain()` لمعالجة كل رابط.
+
+إذا تم استخراج نطاق صالح، يتم تحديث عدّاده باستخدام `Counter`.
+
+**4. الدالة main():**
+
+تمثل نقطة البداية الرئيسية للبرنامج، وتقوم باستقبال اسم الملف من المستخدم، والتحقق من وجوده، ثم استدعاء دالة حساب التكرارات.
+
+بعد ذلك تستخدم `most_common()` لترتيب النطاقات تنازلياً حسب عدد مرات ظهورها، وتطبع النتائج.
+
+## 5. التعقيد الزمني والمكاني (Time and Space Complexity)
+
+**أولاً: التعقيد الزمني (Time Complexity)**
+
+يمكن تحليل أداء البرنامج من خلال مرحلتين:
+
+- **قراءة البيانات ومعالجتها:** يتم المرور على كل سطر مرة واحدة، واستخراج النطاق وتحديث `Counter` بمتوسط زمن \(O(1)\) لكل عملية تحديث. لذلك تبلغ كلفة هذه المرحلة تقريباً \(O(N)\)، بافتراض أن طول الرابط محدود.
+- **ترتيب النتائج:** تستخدم الدالة `most_common()` لترتيب النطاقات حسب التكرار، وتبلغ كلفة الترتيب الكامل \(O(U \log U)\).
+
+حيث:
+
+- \(N\): عدد الروابط الموجودة في الملف.
+- \(U\): عدد النطاقات الفريدة بعد توحيدها.
+
+إذن التعقيد الزمني الإجمالي هو:
+
+\[
+O(N + U \log U)
+\]
+
+**ثانياً: التعقيد المكاني (Space Complexity)**
+
+لا يتم تحميل جميع الروابط إلى الذاكرة، بل تتم قراءتها سطراً بسطر.
+
+يتم تخزين النطاقات الفريدة وعدد مرات ظهورها فقط داخل `Counter`، لذلك يعتمد استهلاك الذاكرة على عدد النطاقات الفريدة وليس على العدد الإجمالي للروابط.
+
+إذن التعقيد المكاني هو:
+
+\[
+O(U)
+\]
+
+حيث \(U\) هو عدد النطاقات الفريدة.
+
+وهذا يجعل الحل مناسباً لمعالجة الملفات الكبيرة، لأنه لا يحتاج إلى تخزين مليون رابط في الذاكرة دفعة واحدة.
+
+
+## 6. اختبار الكود (Testing)
+بعد الانتهاء من كتابة الكود، قمت باختباره باستخدام ملف العينة `battle_urls_sample.txt` المرفق مع الوظيفة، وذلك للتأكد من صحة استخراج النطاقات وحساب عدد مرات تكرارها.
+
+### أمر تشغيل البرنامج (Execution Command)
+تم تشغيل البرنامج من خلال Terminal باستخدام الأمر التالي:
+
+```bash
+python solution.py battle_urls_sample.txt
+```
+يقوم هذا الأمر بتشغيل ملف `solution.py` وتمرير ملف الروابط `battle_urls_sample.txt` إليه كمدخل، ليبدأ البرنامج بمعالجة الروابط واستخراج النطاقات وحساب تكرارها.
+
+### نتائج الاختبار (Test Results)
+بعد تنفيذ الأمر السابق، ظهرت النتائج التالية:
+
+```text
+kaggle.com: 6
+stackoverflow.com: 5
+wikipedia.org: 5
+sharafai.example: 5
+huggingface.co: 4
+youtube.com: 4
+arxiv.org: 4
+medium.com: 3
+github.com: 2
+docs.python.org: 2
+```
+تم حفظ النتائج أيضاً في ملف `results.txt` للاحتفاظ بمخرجات الاختبار.
+
+### ملاحظات على النتائج
+- تم استخراج 10 نطاقات فريدة من ملف العينة.
+- تم حساب عدد مرات ظهور كل نطاق بشكل صحيح.
+- ظهرت النتائج مرتبة تنازلياً حسب عدد مرات التكرار.
+- تم توحيد النطاقات التي تحتوي على البادئتين `www.` و`m.`.
+- تم الاحتفاظ بالنطاقات الفرعية الأخرى مثل `docs.python.org`.
+
+وبناءً على الاختبار، عمل البرنامج بنجاح على ملف العينة وأنتج النتائج المتوقعة.
+
+## 7. تقييم الحل (Solution Evaluation)
+بعد اختبار البرنامج باستخدام ملف العينة، تم تقييم الحل وفق المعايير التالية:
+### 1. صحة الكود (Code Correctness)
+عمل البرنامج بنجاح، واستخرج 10 نطاقات فريدة، وحسب عدد مرات تكرارها دون أخطاء.
+
+### 2. الكفاءة (Efficiency)
+يعتمد البرنامج على قراءة الملف سطراً بسطر، مما يقلل استهلاك الذاكرة. التعقيد الزمني للمعالجة هو تقريباً \(O(N)\)، مع تكلفة إضافية لترتيب النتائج، والتعقيد المكاني هو \(O(U)\).
+
+### 3. الحالات الخاصة (Edge Cases)
+يتعامل البرنامج مع `http` و`https`، ويزيل `www.` و`m.`، ويحافظ على النطاقات الفرعية الأخرى، كما يتجاهل الأسطر الفارغة وبعض الروابط غير الصالحة.
+
+### 4. جودة الأمر (Prompt Quality)
+كان البرومبت واضحاً ومنظماً، وحدد المهمة والمتطلبات التقنية وشروط الكفاءة والتعامل مع الحالات الخاصة.
 ----------------------------------------------------------------------------------------------------
+
 
