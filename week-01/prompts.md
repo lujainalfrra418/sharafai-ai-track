@@ -625,5 +625,63 @@ docs.python.org: 2
 كان البرومبت واضحاً ومنظماً، وحدد المهمة والمتطلبات التقنية وشروط الكفاءة والتعامل مع الحالات الخاصة.
 
 ----------------------------------------------------------------------------------------------------
+# Part 3: Weekly Assignment
 
+## Five Improved Prompts Using T-C-R-E-I
 
+| No. | Prompt 1: Server Log Analysis (Lab Exercise) |
+|---|---|
+| **Weak Prompt** | Analyze this server log file and find errors. |
+| **Weak Response Summary** |The AI analyzed the server log file and identified errors and warnings across four services: `payment-api`, `db-pool`, `auth-service`, and `catalog-api`.
+The main findings were:
+- **Payment API:** Repeated bank gateway timeouts affecting multiple orders, suggesting possible instability or slow responses from the external gateway.
+- **Database Connection Pool:** Repeated connection limit errors, indicating possible connection exhaustion or slow database queries.
+- **Authentication Service:** An invalid JWT signature was detected, along with repeated failed password attempts.
+- **Catalog API:** A `NullPointerException` was found in `ProductMapper`, indicating a possible issue with missing or null data.
+
+The AI also highlighted possible relationships between database connection problems and slow queries, and suggested investigating gateway response times, connection management, authentication failures, and null handling.
+**Evaluation Note:** The AI reported 6 errors in its initial summary, while the actual file contains 8 error entries. However, its detailed table correctly listed all 8 errors. |
+
+| **Improved Prompt (T-C-R-E-I)** | **T – Task:** Act as an experienced system administrator and analyze a server log file to identify and summarize errors.<br><br>**C – Context:** The file contains server log records that may include timestamps, error messages, severity levels, and service information. The goal is to understand the main errors and identify possible causes.<br><br>**R – Requirements:**<br>- Identify all error and critical log entries.<br>- Group similar errors together.<br>- Count the occurrences of each error type.<br>- Identify relevant timestamps and affected services when available.<br>- Highlight repeated or unusual errors.<br>- Suggest possible causes and troubleshooting steps without inventing information.<br><br>**E – Evaluate:** Check that the analysis is based on the actual log contents, that error counts are accurate, and that no important error entries are overlooked.<br><br>**I – Iterate:** Review the analysis, correct any mistakes, and improve incomplete findings.<br><br>**Output Format:** Present the findings using organized headings and a Markdown table containing error type, occurrence count, timestamps, affected service, and possible explanation. | 
+| **Improved Response Summary** | *[Add the response after running the improved prompt.]* |
+| **Evaluation and Iteration** | *[Describe what was missing, what was improved, and any changes made after reviewing the results.]* |
+| **Why Is It Better?** | *[Explain why the improved prompt produces a more accurate and useful result.]* |
+
+| No. | Prompt 2: Login System Testing (ChatGPT vs Claude) |
+|---|---|
+| **Weak Prompt** | Write test cases for a login system. |
+| **Weak Response – ChatGPT** | *[Add ChatGPT's response to the weak prompt.]* |
+| **Weak Response – Claude** | *[Add Claude's response to the same weak prompt.]* |
+| **Improved Prompt (T-C-R-E-I)** | **T – Task:** Act as a professional Software Tester and create comprehensive test cases for a user login system.<br><br>**C – Context:** The system allows registered users to log in using an email address and password.<br><br>**R – Requirements:**<br>- Include valid login credentials.<br>- Test incorrect email addresses and passwords.<br>- Test empty input fields.<br>- Test invalid email formats.<br>- Include boundary and negative test cases.<br>- Specify the expected result for each test case.<br><br>**E – Evaluate:** Review the test cases to ensure they cover normal, invalid, and unexpected user inputs without unnecessary duplication.<br><br>**I – Iterate:** Improve the test cases by identifying missing scenarios and adding any necessary tests.<br><br>**Output Format:** Present the test cases in a Markdown table with the following columns: Test Case ID, Description, Input, Expected Result, and Test Type. | 
+| **Improved Response – ChatGPT** | *[Add ChatGPT's response to the improved prompt.]* |
+| **Improved Response – Claude** | *[Add Claude's response to the same improved prompt.]* |
+| **Evaluation and Iteration** | *[Compare the weak and improved results, and describe the changes and improvements.]* |
+| **Why Is It Better?** | *[Explain why the improved prompt produces more complete and organized test cases.]* |
+| **Model Comparison** | *[Compare ChatGPT and Claude in terms of accuracy, completeness, clarity, and organization.]* |
+
+| No. | Prompt 3: Understanding Artificial Intelligence Concepts |
+|---|---|
+| **Weak Prompt** | Explain machine learning. |
+| **Weak Response** | *[Add the response after running the weak prompt.]* |
+| **Improved Prompt (T-C-R-E-I)** | **T – Task:** Act as a university instructor and explain the concept of Machine Learning in a clear and beginner-friendly way.<br><br>**C – Context:** The explanation is intended for a university student studying Artificial Intelligence who needs to understand the topic from the beginning.<br><br>**R – Requirements:**<br>- Explain what Machine Learning means.<br>- Describe its main types.<br>- Explain the differences between Supervised, Unsupervised, and Reinforcement Learning.<br>- Provide practical examples for each type.<br>- Explain important technical terms in simple language.<br>- Show how these concepts are related.<br><br>**E – Evaluate:** Check that the explanation is accurate, complete, logically organized, and understandable for a beginner.<br><br>**I – Iterate:** Improve unclear explanations and add examples wherever necessary.<br><br>**Output Format:** Use organized headings, bullet points, and comparison tables when appropriate. |
+| **Improved Response** | *[Add the response after running the improved prompt.]* |
+| **Evaluation and Iteration** | *[Describe the differences between the two responses and any improvements made.]* |
+| **Why Is It Better?** | *[Explain how the context and detailed requirements improve the explanation.]* |
+
+| No. | Prompt 4: Debugging a Godot Maze Game |
+|---|---|
+| **Weak Prompt** | Fix my Godot game UI. |
+| **Weak Response** | *[Add the response after running the weak prompt.]* |
+| **Improved Prompt (T-C-R-E-I)** | **T – Task:** Act as an experienced Godot developer and help identify and fix a UI layout problem.<br><br>**C – Context:** I am working on a 2D maze game using Godot. The main menu looks correct in the editor, but some static UI text elements appear horizontally mirrored when the game runs. The animated background and player movement are not affected.<br><br>**R – Requirements:**<br>- Identify possible causes of the UI mirroring issue.<br>- Explain how to inspect the layout direction and Control node settings.<br>- Provide step-by-step instructions to diagnose the problem.<br>- Suggest a safe fix without changing unrelated game elements.<br>- Explain how to verify that the fix works.<br><br>**E – Evaluate:** Check whether the suggested solution addresses the described problem and does not affect the background or gameplay.<br><br>**I – Iterate:** If the first solution does not resolve the issue, suggest additional diagnostic steps based on the observed results.<br><br>**Output Format:** Provide numbered steps, explain relevant Godot settings, and include code only when necessary. |
+| **Improved Response** | *[Add the response after running the improved prompt.]* |
+| **Evaluation and Iteration** | *[Describe whether the suggested solution was clear and useful, and what was improved.]* |
+| **Why Is It Better?** | *[Explain why providing the game context and exact symptoms helps the AI produce a better solution.]* |
+
+| No. | Prompt 5: Reviewing an Oracle Database Procedure |
+|---|---|
+| **Weak Prompt** | Write an Oracle SQL procedure for payments. |
+| **Weak Response** | *[Add the response after running the weak prompt.]* |
+| **Improved Prompt (T-C-R-E-I)** | **T – Task:** Act as an Oracle PL/SQL developer and create a stored procedure for processing laboratory test request payments.<br><br>**C – Context:** The database belongs to a laboratory management system containing Patients, TestRequests, and Payments tables.<br><br>**R – Requirements:**<br>- Use the procedure name Process_Lab_Payment.<br>- Accept RequestID as an input parameter.<br>- Retrieve the request amount, request status, and patient insurance status.<br>- Apply a 20% discount for insured patients.<br>- Charge uninsured patients the full amount.<br>- Reject requests with invalid statuses.<br>- Handle cases where the requested ID does not exist.<br>- Use appropriate exception handling.<br>- Insert the payment information into the Payments table.<br><br>**E – Evaluate:** Check that the procedure matches the database structure, handles the required cases, and uses valid Oracle PL/SQL syntax.<br><br>**I – Iterate:** Correct any errors, improve the procedure, and provide the complete revised code.<br><br>**Output Format:** Present the complete SQL procedure in one code block, followed by a clear explanation and an example execution. |
+| **Improved Response** | *[Add the response after running the improved prompt.]* |
+| **Evaluation and Iteration** | *[Describe the differences between the responses and any corrections or improvements.]* |
+| **Why Is It Better?** | *[Explain why specifying the database tables, payment rules, and exception handling leads to a more accurate solution.]* |
